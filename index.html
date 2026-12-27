@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для тебя ❤️</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #0d0208;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: sans-serif;
+    }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+  if (window.Telegram && window.Telegram.WebApp) {
+    window.Telegram.WebApp.expand();
+  }
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const phrases = [
+    "Я тебя люблю", "I love you", "Te amo", "Je t'aime",
+    "Ich liebe dich", "Ti amo", "愛してる", "사랑해",
+    "Eu te amo", "Kocham Cię", "Seni seviyorum", "أحبك"
+  ];
+
+  let t = 0;
+  function draw() {
+    ctx.fillStyle = "rgba(13, 2, 8, 0.2)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const scale = Math.min(canvas.width, canvas.height) / 38;
+
+    ctx.font = "bold 13px sans-serif";
+    ctx.textAlign = "center";
+
+    for (let i = 0; i < 60; i++) {
+      const angle = (i / 60) * Math.PI * 2 + t * 0.3;
+      const x = 16 * Math.pow(Math.sin(angle), 3);
+      const y = -(13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle));
+
+      const pulse = 1 + 0.06 * Math.sin(t * 3);
+      const px = cx + x * scale * pulse;
+      const py = cy + y * scale * pulse;
+
+      ctx.fillStyle = i % 2 === 0 ? "#ff4d6d" : "#ff8fa3";
+      ctx.fillText(phrases[i % phrases.length], px, py);
+    }
+
+    t += 0.02;
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+</body>
+</html>
